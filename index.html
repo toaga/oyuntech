@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선생님께 드리는 편지</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .korean-flag {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 80px;
+            height: 56px;
+            border-radius: 5px;
+            z-index: 100;
+            animation: float 3s ease-in-out infinite;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .flag-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: gentleWave 4s ease-in-out infinite;
+        }
+        
+        .letter-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+        
+        .letter-header {
+            background: linear-gradient(135deg, #C60C30 0%, #003478 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .letter-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+        
+        .letter-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .letter-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .letter-content {
+            padding: 40px;
+            line-height: 1.8;
+            font-size: 18px;
+            color: #333;
+            background-color: #fffdf5;
+            position: relative;
+            min-height: 500px;
+        }
+        
+        .typing-area {
+            margin-bottom: 20px;
+            text-align: justify;
+            min-height: 24px;
+        }
+        
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #333;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        .signature {
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .korean-decoration {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .envelope {
+            position: absolute;
+            top: -10px;
+            right: 30px;
+            width: 100px;
+            height: 70px;
+            background: #C60C30;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 50% 100%, 0% 70%);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: envelopeMove 2s ease-in-out infinite;
+        }
+        
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 35px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #003478;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            transform: rotate(15deg);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            animation: stampPulse 2s ease-in-out infinite;
+            overflow: hidden;
+        }
+        
+        .stamp-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+        
+        .heart {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            font-size: 24px;
+            color: #C60C30;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .open-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #C60C30 0%, #003478 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(198, 12, 48, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .open-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .open-btn:hover::before {
+            left: 100%;
+        }
+        
+        .open-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(198, 12, 48, 0.6);
+        }
+        
+        .letter-closed {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #C60C30 0%, #003478 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .letter-closed::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        .letter-closed h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .letter-closed p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .taegeuk-small {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: 
+                radial-gradient(circle at 25px 25px, 
+                    transparent 0%, transparent 40%, 
+                    #C60C30 40%, #C60C30 50%, 
+                    transparent 50%, transparent 60%, 
+                    #003478 60%, #003478 70%, 
+                    transparent 70%);
+            border-radius: 50%;
+            animation: rotate 10s linear infinite;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes envelopeMove {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @keyframes stampPulse {
+            0%, 100% { transform: rotate(15deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.05); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes gentleWave {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.02) rotate(0.5deg); }
+            50% { transform: scale(1) rotate(0deg); }
+            75% { transform: scale(0.98) rotate(-0.5deg); }
+        }
+        
+        .falling-letters {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .falling-letter {
+            position: absolute;
+            font-size: 18px;
+            color: rgba(198, 12, 48, 0.3);
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        /* Утасны хэмжээнд тохируулга */
+        @media (max-width: 768px) {
+            .korean-flag {
+                width: 60px;
+                height: 42px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .letter-header {
+                padding: 20px;
+            }
+            
+            .letter-header h1 {
+                font-size: 22px;
+            }
+            
+            .letter-content {
+                padding: 25px 20px;
+                font-size: 16px;
+                min-height: 400px;
+            }
+            
+            .envelope {
+                width: 70px;
+                height: 49px;
+            }
+            
+            .stamp {
+                width: 45px;
+                height: 45px;
+                font-size: 9px;
+            }
+            
+            .letter-closed {
+                padding: 40px 25px;
+            }
+            
+            .letter-closed h2 {
+                font-size: 26px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .letter-header h1 {
+                font-size: 20px;
+            }
+            
+            .letter-content {
+                font-size: 15px;
+                padding: 20px 15px;
+                min-height: 350px;
+            }
+            
+            .letter-closed h2 {
+                font-size: 22px;
+            }
+            
+            .open-btn {
+                padding: 10px 25px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="korean-flag">
+        <!-- Солонгос тугны зураг -->
+        <svg class="flag-image" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Цагаан дэвсгэр -->
+            <rect width="300" height="200" fill="white"/>
+            
+            <!-- Төв тэгүкги -->
+            <g transform="translate(150, 100)">
+                <!-- Улаан (ян) хэсэг -->
+                <path d="M0,-50 A50,50 0 0,1 0,50 A25,25 0 0,0 0,0 A25,25 0 0,1 0,-50" fill="#CD2E3A"/>
+                
+                <!-- Хөх (инь) хэсэг -->
+                <path d="M0,50 A50,50 0 0,0 0,-50 A25,25 0 0,1 0,0 A25,25 0 0,0 0,50" fill="#0047A0"/>
+            </g>
+            
+            <!-- Триграмууд -->
+            <!-- Зүүн дээд - 건 (☰) -->
+            <g transform="translate(70, 50)">
+                <rect x="0" y="0" width="40" height="10" fill="black"/>
+                <rect x="0" y="20" width="40" height="10" fill="black"/>
+                <rect x="0" y="40" width="40" height="10" fill="black"/>
+            </g>
+            
+            <!-- Баруун доод - 곤 (☷) -->
+            <g transform="translate(190, 110)">
+                <rect x="0" y="0" width="40" height="10" fill="black"/>
+                <rect x="0" y="20" width="40" height="10" fill="black"/>
+                <rect x="0" y="40" width="40" height="10" fill="black"/>
+            </g>
+            
+            <!-- Баруун дээд - 감 (☵) -->
+            <g transform="translate(190, 50)">
+                <rect x="0" y="0" width="40" height="10" fill="black"/>
+                <rect x="0" y="20" width="40" height="10" fill="black"/>
+                <rect x="10" y="40" width="20" height="10" fill="black"/>
+            </g>
+            
+            <!-- Зүүн доод - 이 (☲) -->
+            <g transform="translate(70, 110)">
+                <rect x="10" y="0" width="20" height="10" fill="black"/>
+                <rect x="0" y="20" width="40" height="10" fill="black"/>
+                <rect x="0" y="40" width="40" height="10" fill="black"/>
+            </g>
+        </svg>
+    </div>
+    
+    <div class="falling-letters" id="fallingLetters"></div>
+    
+    <div class="letter-container">
+        <div class="letter-closed" id="closedLetter">
+            <h2>스승의 날 축하드립니다.</h2>
+            <p> 선생님께 드리기 카드</p>
+            <button class="open-btn" id="openBtn">카드 열기</button>
+            <div class="taegeuk-small"></div>
+        </div>
+        
+        <div class="letter-content hidden" id="openLetter">
+            <div class="envelope"></div>
+            <div class="stamp">
+                <!-- Шуудангийн тамганы зураг -->
+                <svg class="stamp-image" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="60" height="60" fill="#003478"/>
+                    <circle cx="30" cy="30" r="20" fill="#CD2E3A"/>
+                    <circle cx="30" cy="30" r="10" fill="white"/>
+                </svg>
+                <span style="position:relative; z-index:2">한국어</span>
+            </div>
+            <div class="heart">❤️</div>
+            
+            <!-- Бичих эффекттэй хэсэг -->
+            <div class="typing-area" id="typingArea"></div>
+            
+            <div class="signature hidden" id="signature">
+                <p>아주 많이 감사합니다</p>
+                <p>2025년 10월 6일</p>
+            </div>
+            
+            <!--<div class="korean-decoration hidden" id="decoration">사랑과 감사의 마음을 담아</div>-->
+        </div>
+    </div>
+
+    <script>
+        // Захианы текст
+        const letterText = [
+            "어요나 선생님께,",
+            "",
+            "안녕하세요 선생님 스승의 날 축하드립니다. 선생님의 한국어 수업은 정말  재미있습니다. 선생님은 성격도 좋고 마음도 따뜻하셔요.선생님은 언제나 따뜻한 마음으로 학생들을 대해 주셔서 정말 감사해요 선생님은 정말 최고의 선생님이세요.   ",
+            "",
+            
+        ];
+
+        // Бичих эффект
+        function typeText(element, text, speed, callback) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else {
+                    if (callback) callback();
+                }
+            }
+            
+            typing();
+        }
+
+        // Мөр бичих
+        function typeLines(lines, index, speed, callback) {
+            if (index < lines.length) {
+                const line = lines[index];
+                const typingArea = document.getElementById('typingArea');
+                
+                if (line === "") {
+                    // Хоосон мөр
+                    const emptyLine = document.createElement('div');
+                    emptyLine.style.height = '20px';
+                    typingArea.appendChild(emptyLine);
+                    setTimeout(() => typeLines(lines, index + 1, speed, callback), speed * 2);
+                } else {
+                    // Текст мөр
+                    const lineElement = document.createElement('div');
+                    lineElement.className = 'typing-line';
+                    typingArea.appendChild(lineElement);
+                    
+                    typeText(lineElement, line, speed, () => {
+                        setTimeout(() => typeLines(lines, index + 1, speed, callback), 500);
+                    });
+                }
+            } else {
+                if (callback) callback();
+            }
+        }
+
+        // Захиа нээх
+        document.getElementById('openBtn').addEventListener('click', function() {
+            document.getElementById('closedLetter').classList.add('hidden');
+            document.getElementById('openLetter').classList.remove('hidden');
+            
+            // Захиа нээгдэх эффект
+            const letterContent = document.getElementById('openLetter');
+            letterContent.style.opacity = '0';
+            letterContent.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                letterContent.style.transition = 'all 0.5s ease';
+                letterContent.style.opacity = '1';
+                letterContent.style.transform = 'scale(1)';
+                
+                // Бичих эффект эхлүүлэх
+                setTimeout(() => {
+                    typeLines(letterText, 0, 50, () => {
+                        // Гарын үсэг харуулах
+                        setTimeout(() => {
+                            document.getElementById('signature').classList.remove('hidden');
+                            document.getElementById('decoration').classList.remove('hidden');
+                        }, 1000);
+                    });
+                }, 500);
+            }, 100);
+        });
+
+        // Солонгос үсгүүд унах анимейшн
+        const koreanLetters = '가나다라마바사아자차카타파하';
+        const fallingLettersContainer = document.getElementById('fallingLetters');
+        
+        function createFallingLetter() {
+            const letter = document.createElement('div');
+            letter.className = 'falling-letter';
+            letter.textContent = koreanLetters[Math.floor(Math.random() * koreanLetters.length)];
+            letter.style.left = Math.random() * 100 + 'vw';
+            letter.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            letter.style.fontSize = (Math.random() * 10 + 14) + 'px';
+            letter.style.opacity = Math.random() * 0.5 + 0.1;
+            
+            fallingLettersContainer.appendChild(letter);
+            
+            setTimeout(() => {
+                letter.remove();
+            }, 10000);
+        }
+        
+        // Солонгос үсгүүд унах анимейшныг эхлүүлэх
+        setInterval(createFallingLetter, 300);
+        
+        // Эхлээд хэдэн үсэг үүсгэх
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createFallingLetter, i * 150);
+        }
+    </script>
+</body>
+</html>
